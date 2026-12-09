@@ -34,10 +34,11 @@ This lets MLX fuse and optimize operations before running them.
 
 ```python
 mx.default_device()            # usually mx.gpu on Apple Silicon
-x = mx.array([1.0], device=mx.cpu)  # place on CPU explicitly
+mx.set_default_device(mx.cpu)  # arrays are created on the default device
+mx.set_default_device(mx.gpu)
 ```
 
-On Apple Silicon, the GPU is the default and shares memory with the CPU.
+On Apple Silicon, the GPU is the default and shares memory with the CPU — you rarely need to touch this, but the switch is there for debugging.
 
 ---
 

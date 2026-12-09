@@ -3,11 +3,12 @@
 `mlx.nn` provides ready-made layers, like PyTorch's `nn`:
 
 ```python
+import mlx.core as mx
 import mlx.nn as nn
 
-model = nn.Linear(in_dims=1, out_dims=1)  # y = xW + b, learnable W and b
-print(model(mx.array([[2.0]])))            # forward pass
-print(model.parameters())                  # {'weight': ..., 'bias': ...}
+model = nn.Linear(input_dims=1, output_dims=1)  # y = xW + b, learnable W and b
+print(model(mx.array([[2.0]])))                 # forward pass
+print(model.parameters())                       # {'weight': ..., 'bias': ...}
 ```
 
 **How `nn.Module` works:** a `Module` is a container of arrays (parameters) and sub-modules. Calling `model(x)` runs `__call__`. `model.parameters()` returns all learnable arrays as a nested dict — this is what the optimizer updates and what autograd differentiates. `model.update(params)` swaps in new parameter values.
@@ -44,7 +45,7 @@ mx.random.seed(0)
 
 # Nonlinear data: y = sin(2x) + noise  — a line can't fit this, an MLP can
 n = 256
-X = mx.random.uniform((n, 1)) * 6.0
+X = mx.random.uniform(0.0, 6.0, (n, 1))
 y = mx.sin(2.0 * X) + 0.1 * mx.random.normal((n, 1))
 
 class MLP(nn.Module):
