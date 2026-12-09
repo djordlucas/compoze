@@ -28,6 +28,6 @@
 
 ---
 
-[← Back to the guide index](../README.md)
+[← Appendix A: Glossary](appendix-a-glossary.md) | [Back to the guide index](../README.md)
 
 *More chapters coming soon: neural network theory deep-dive, CNNs, attention, and training tricks.*

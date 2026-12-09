@@ -24,5 +24,6 @@ The guide is split into chapters, one file each:
 12. [Key Theory Takeaways](guide/12-key-theory-takeaways.md)
 13. [Where to Go Next](guide/13-where-to-go-next.md)
 - [Appendix A: Glossary](guide/appendix-a-glossary.md)
+- [Appendix B: References and FAQ](guide/appendix-b-references.md)
 
 All code examples are complete, runnable Python scripts — save them as `.py` files and run with `python file.py`.
