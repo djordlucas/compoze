@@ -46,6 +46,25 @@ optimizer = optim.Adam(learning_rate=schedule)
 
 **Label smoothing:** `nn.losses.cross_entropy(..., label_smoothing=0.1)` softens the targets (0.9 on the true class, the rest spread out), which prevents overconfident probabilities and often improves generalization.
 
+**Dropout:** randomly zero a fraction of activations during training (`nn.Dropout(0.2)`), forcing the network not to rely on any single unit. Apply it **only in the training forward pass** — MLX's dropout is active on every call, so build your model's `__call__` to take a `training` flag:
+
+```python
+class MLP(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.l1 = nn.Linear(1, 32)
+        self.drop = nn.Dropout(0.2)
+        self.l2 = nn.Linear(32, 1)
+    def __call__(self, x, training=False):
+        x = nn.relu(self.l1(x))
+        if training:
+            x = self.drop(x)
+        return self.l2(x)
+
+# training:  loss_fn = lambda m, x, y: mx.mean((m(x, training=True) - y) ** 2)
+# eval:      loss_fn = lambda m, x, y: mx.mean((m(x) - y) ** 2)
+```
+
 ## 9.4 Tuning hyperparameters
 
 Hyperparameters (η, batch size, layers, weight decay) are chosen, not learned — tune them on the **validation set** with a small search:
