@@ -41,6 +41,8 @@ model = MLP(1, 16, 1)
 model.apply(lambda p: nn.init.uniform(low=-0.1, high=0.1)(p))
 ```
 
+By default, `nn.Linear` initializes its weight from `U(-k, k)` with `k = 1/√input_dims` — small enough that signals don't explode or vanish as they pass through layers. For deep ReLU networks, [He initialization](https://arxiv.org/abs/1502.01852) (`nn.init.he_normal()` / `he_uniform()`, which scale by the *output* fan-in) is the standard refinement; the default is fine for the small models in this guide.
+
 ## 6.1 A Complete MLP Example (nonlinear data)
 
 ```python
