@@ -1,6 +1,7 @@
 # 11. Common Pitfalls and Exercises
 
 > **In this chapter:** The failure modes you'll actually hit, gradient clipping, and hands-on exercises with expected outcomes.
+
 ## 11.1 Pitfalls
 
 **Debugging checklist** — when something looks wrong, work through this in order:
@@ -11,8 +12,6 @@
 4. Check the loss on a *single* batch with a tiny learning rate — can it overfit 32 examples?
 5. Compare against a closed-form or trivial baseline if one exists (see [chapter 5](05-first-model-linear-regression.md)).
 6. Only then suspect the learning rate / architecture / data.
-
-| Symptom | Likely cause | Fix |
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
@@ -53,7 +52,7 @@ Each exercise lists what you should observe — if you don't, revisit the linked
 4. **Optimizers**: train the [logistic regression](08-logistic-regression.md) with SGD vs Adam and compare steps-to-convergence. *(Expect: Adam converges in far fewer steps at the same learning rate.)*
 5. **Save/load**: train the MLP, save weights with `mx.save_safetensors`, reload into a fresh model, and verify identical predictions. *(Expect: exactly equal outputs.)*
 6. **Learning-rate sweep**: rerun chapter 5 with `lr` in {0.001, 0.01, 0.1, 1.0} and plot or print final loss for each. *(Expect: too small barely learns, too large diverges — there's a sweet spot in between.)*
-7. **Multi-class**: extend [chapter 8](08-logistic-regression.md) to three Gaussian blobs with `nn.Linear(2, 3)` + `nn.losses.cross_entropy(logits, y_onehot, reduction="mean")`. *(Expect: ~100% accuracy; watch that targets are one-hot for cross-entropy.)*
+7. **Multi-class**: [chapter 8.1](08-logistic-regression.md) already does three blobs with `nn.Linear(2, 3)` + cross-entropy — rerun it with overlapping blobs (closer centers) and watch accuracy drop below 100%. What changes if you swap the linear model for a 2→16→3 MLP? *(Expect: the MLP draws curved boundaries and recovers accuracy.)*
 
 **Key points:** Debug shapes → grads → eval → tiny-batch overfit → baseline; clip gradients; the exercises consolidate every chapter.
 

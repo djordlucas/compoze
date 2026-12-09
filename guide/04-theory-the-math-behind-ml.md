@@ -1,6 +1,7 @@
 # 4. Theory: The Math Behind ML
 
 > **In this chapter:** The mathematical core of ML — models, losses, gradient descent, and backpropagation — before any code.
+
 ## 4.1 The Core Idea
 
 Machine learning = **learning a function from data**. Formally:

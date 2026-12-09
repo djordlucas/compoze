@@ -1,6 +1,7 @@
 # 8. Logistic Regression for Classification
 
-> **In this chapter:** A complete classification example: logistic regression on two Gaussian blobs, measured by accuracy.
+> **In this chapter:** Complete classification examples — logistic regression on two Gaussian blobs with a confusion matrix, plus the multi-class softmax/cross-entropy version.
+
 ```python
 import mlx.core as mx
 import mlx.nn as nn
@@ -62,6 +63,50 @@ for gy in range(10, -11, -2):
 ```
 
 **Interpretation:** a linear model draws a straight decision boundary (`w₁x₁ + w₂x₂ + b = 0`). For this blob data that's exactly right, so accuracy should be ~100%. When a straight line *can't* separate the data (e.g. XOR), you need a nonlinear model — which is the MLP from [chapter 6](06-mlx-nn-modules.md).
+
+## 8.1 Multi-class: softmax + cross-entropy
+
+The generalization of logistic regression to K classes: the model outputs K **logits**, `mx.softmax` turns them into a probability distribution, and **categorical cross-entropy** `-log p_{true class}` is the loss. In MLX, `nn.losses.cross_entropy` takes logits directly and accepts integer class labels (no one-hot needed):
+
+```python
+import mlx.core as mx
+import mlx.nn as nn
+import mlx.optimizers as optim
+
+mx.random.seed(0)
+
+# Three Gaussian blobs in 2D
+n = 150
+centers = mx.array([[2.0, 2.0], [-2.0, 2.0], [0.0, -2.5]])
+X = mx.concatenate([mx.random.normal((n, 2)) + c for c in centers])
+y = mx.concatenate([mx.full((n,), i, dtype=mx.int32) for i in range(3)])
+
+# Shuffle before splitting (see above)
+perm = mx.random.permutation(3 * n)
+X, y = X[perm], y[perm]
+n_train = int(0.8 * len(X))
+X_train, X_val = X[:n_train], X[n_train:]
+y_train, y_val = y[:n_train], y[n_train:]
+
+model = nn.Linear(2, 3)   # one logit per class
+optimizer = optim.Adam(learning_rate=0.05)
+
+def loss_fn(model, X, y):
+    return nn.losses.cross_entropy(model(X), y, reduction="mean")
+
+loss_and_grad = nn.value_and_grad(model, loss_fn)
+for step in range(300):
+    loss, grads = loss_and_grad(model, X_train, y_train)
+    optimizer.update(model, grads)
+    mx.eval(model.parameters(), loss)
+
+pred = mx.argmax(model(X_val), axis=1)   # predicted class = argmax of logits
+acc = mx.mean((pred == y_val).astype(mx.float32))
+val_loss = loss_fn(model, X_val, y_val)
+print(f"val loss {val_loss.item():.4f}, val accuracy {acc.item():.2%}")
+```
+
+A linear model now draws K−1 straight boundaries (a Voronoi-like partition) — for separated blobs that's again enough for high accuracy. Note `mx.softmax` is only needed if you want the probabilities themselves; the loss works from logits for numerical stability.
 
 **Key points:** Sigmoid + binary cross-entropy for classification; always shuffle before splitting; judge with a confusion matrix, not just accuracy.
 

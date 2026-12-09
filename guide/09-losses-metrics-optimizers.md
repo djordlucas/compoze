@@ -1,6 +1,7 @@
 # 9. Losses, Metrics, and Optimizers
 
 > **In this chapter:** The loss functions, metrics, and optimizers you'll reach for, and when to use each.
+
 ## 9.1 Losses (what we minimize)
 
 | Loss | Formula (per example) | MLX call | Use for |
@@ -43,6 +44,36 @@ optimizer = optim.Adam(learning_rate=schedule)
 ```
 
 **Weight decay** (L2 regularization): add `λ·||θ||²` to the loss, or use `optim.AdamW(weight_decay=1e-4)` (the decoupled variant — plain `optim.Adam` has no `weight_decay` argument). Shrinks weights toward zero, fighting overfitting.
+
+**Label smoothing:** `nn.losses.cross_entropy(..., label_smoothing=0.1)` softens the targets (0.9 on the true class, the rest spread out), which prevents overconfident probabilities and often improves generalization.
+
+**Dropout:** randomly zero a fraction of activations during training (`nn.Dropout(0.2)`), forcing the network not to rely on any single unit. Apply it **only in the training forward pass** — MLX's dropout is active on every call, so build your model's `__call__` to take a `training` flag:
+
+```python
+class MLP(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.l1 = nn.Linear(1, 32)
+        self.drop = nn.Dropout(0.2)
+        self.l2 = nn.Linear(32, 1)
+    def __call__(self, x, training=False):
+        x = nn.relu(self.l1(x))
+        if training:
+            x = self.drop(x)
+        return self.l2(x)
+
+# training:  loss_fn = lambda m, x, y: mx.mean((m(x, training=True) - y) ** 2)
+# eval:      loss_fn = lambda m, x, y: mx.mean((m(x) - y) ** 2)
+```
+
+## 9.4 Tuning hyperparameters
+
+Hyperparameters (η, batch size, layers, weight decay) are chosen, not learned — tune them on the **validation set** with a small search:
+
+1. **Learning rate first** — it matters most. Use the [learning-rate range test](https://arxiv.org/abs/1803.09820): train for ~100 steps while increasing η from 1e-7 to 10, plot loss vs η, and pick the point where the loss drops fastest (typically 10–100× smaller than where it diverges).
+2. Then batch size, model size, and weight decay — usually in that order of impact.
+3. Prefer **random search over grid search** when you have several hyperparameters: with a fixed budget, random search finds good regions faster.
+4. Log every run (hyperparameters + validation metric) — a simple text file or spreadsheet is enough to start.
 
 **Key points:** Pick the loss for the task, a metric for the goal; Adam is the forgiving default, SGD+momentum the simple one; decay η over time.
 

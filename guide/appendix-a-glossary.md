@@ -28,6 +28,4 @@
 
 ---
 
-[← Back to the guide index](../README.md)
-
-*More chapters coming soon: neural network theory deep-dive, CNNs, attention, and training tricks.*
+[← Previous: Where to Go Next](13-where-to-go-next.md) | [Appendix B: References →](appendix-b-references.md) | [Back to the guide index](../README.md)
