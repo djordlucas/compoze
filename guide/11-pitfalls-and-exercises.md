@@ -10,6 +10,9 @@
 | Train loss low, val loss high | Overfitting | More data, smaller model, dropout, weight decay |
 | Model trains on GPU but is slow | Large graph not fused | Wrap the step in `mx.compile` |
 | Results differ between runs | Unseeded randomness | `mx.random.seed(...)` at the top |
+| `ValueError` about shapes | Broadcasting failed (see [chapter 3](03-core-concepts.md)) | Print `.shape` of every intermediate; align dims from the right |
+| Loss stuck at a constant | Dead activations (e.g. all ReLU outputs 0) or zero grads | Check grads are nonzero; try a smaller/larger network or different init |
+| `TypeError` on a layer call | Wrong keyword names (e.g. `in_dims` vs `input_dims`) | Check the signature: `help(nn.Linear)` |
 
 ## 11.2 Gradient clipping
 
@@ -25,11 +28,15 @@ optimizer.update(model, grads)
 
 ## 11.3 Exercises
 
-1. **Linear regression**: change the true function to `y = -2x + 1` and rerun [chapter 5](05-first-model-linear-regression.md). Does it still converge? What if you set `lr = 10`?
-2. **MLP capacity**: in [chapter 6.1](06-mlx-nn-modules.md), shrink the hidden size from 32 to 2. Watch the loss — this is underfitting in action. Then try 128.
-3. **XOR**: generate the 4 XOR points and train an MLP (2→8→1). Confirm a single `nn.Linear` fails but the MLP succeeds.
-4. **Optimizers**: train the [logistic regression](08-logistic-regression.md) with SGD vs Adam and compare steps-to-convergence.
-5. **Save/load**: train the MLP, save weights, reload into a fresh model, and verify identical predictions.
+Each exercise lists what you should observe — if you don't, revisit the linked chapter.
+
+1. **Linear regression**: change the true function to `y = -2x + 1` and rerun [chapter 5](05-first-model-linear-regression.md). Does it still converge? What if you set `lr = 10`? *(Expect: still converges to ≈ -2 and ≈ 1; with `lr = 10` the loss diverges to `nan`.)*
+2. **MLP capacity**: in [chapter 6.1](06-mlx-nn-modules.md), shrink the hidden size from 32 to 2. Watch the loss — this is underfitting in action. Then try 128. *(Expect: hidden=2 plateaus at a high loss; hidden=128 fits as well as 32.)*
+3. **XOR**: generate the 4 XOR points and train an MLP (2→8→1). Confirm a single `nn.Linear` fails but the MLP succeeds. *(Expect: linear tops out near 50% accuracy; the MLP reaches 100%.)*
+4. **Optimizers**: train the [logistic regression](08-logistic-regression.md) with SGD vs Adam and compare steps-to-convergence. *(Expect: Adam converges in far fewer steps at the same learning rate.)*
+5. **Save/load**: train the MLP, save weights with `mx.save_safetensors`, reload into a fresh model, and verify identical predictions. *(Expect: exactly equal outputs.)*
+6. **Learning-rate sweep**: rerun chapter 5 with `lr` in {0.001, 0.01, 0.1, 1.0} and plot or print final loss for each. *(Expect: too small barely learns, too large diverges — there's a sweet spot in between.)*
+7. **Multi-class**: extend [chapter 8](08-logistic-regression.md) to three Gaussian blobs with `nn.Linear(2, 3)` + `nn.losses.cross_entropy(logits, y_onehot, reduction="mean")`. *(Expect: ~100% accuracy; watch that targets are one-hot for cross-entropy.)*
 
 ---
 
