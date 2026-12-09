@@ -17,6 +17,25 @@ print(a @ b)     # matrix-vector product: array([50., 110.])
 
 Common dtypes: `float32` (default), `float16`, `bfloat16`, `int32`, `bool`.
 
+### 3.1.1 Everyday array operations
+
+The ops you'll use constantly — all NumPy-like:
+
+```python
+a = mx.array([[1.0, 2.0], [3.0, 4.0]])
+b = mx.array([10.0, 20.0])
+
+print(a + b)            # broadcasting: (2,2) + (2,) -> (2,2)
+print(a * 2)            # elementwise scalar multiply
+print(a.T)              # transpose: (2,2)
+print(a[0])             # indexing: first row -> array([1., 2.])
+print(a.reshape(4))     # flatten: (2,2) -> (4,)
+print(mx.sum(a))        # reductions: array(10., dtype=float32)
+print(mx.mean(a, axis=0))  # per-column mean: array([2., 3.], dtype=float32)
+```
+
+**Broadcasting** is the rule that makes shapes work: when two shapes differ, MLX aligns them from the right and stretches size-1 dimensions, like NumPy. `a + b` works because `(2,)` broadcasts against the last axis of `(2, 2)`. If shapes can't broadcast, MLX raises an error — a very common source of bugs, so check `.shape` when something looks wrong.
+
 ## 3.2 Lazy Evaluation
 
 MLX doesn't compute immediately — it builds a graph and evaluates on demand:
