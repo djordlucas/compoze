@@ -32,8 +32,29 @@ with open("config.json", "w") as f:
 with open("config.json") as f:
     config = json.load(f)
 model = MLP(in_dim=1, hidden_dim=config["hidden_dim"], out_dim=config["out_dim"])
-model.load_weights("model.safetensors")
+model.load_weights("model.safetensors")  # strict=True by default: errors on mismatch
 ```
+
+`load_weights` is **strict by default** — if the file's keys don't exactly match the model's parameter tree, it raises instead of silently loading partial weights. That's a feature: a mismatch usually means the architecture config is wrong.
+
+## 10.2.1 Resuming training: save the optimizer state too
+
+An optimizer like Adam keeps running averages of gradients (`optimizer.state` — step count, learning rate, per-parameter moments). To resume an interrupted run exactly, save that tree alongside the weights and restore it:
+
+```python
+from mlx.utils import tree_flatten, tree_unflatten
+
+mx.save_safetensors("model.safetensors", model.parameters())
+mx.save_safetensors("optim.safetensors",
+                    {k: v for k, v in tree_flatten(optimizer.state)
+                     if isinstance(v, mx.array)})
+
+# ... later, to resume exactly:
+model.load_weights("model.safetensors")
+optimizer.state = tree_unflatten(tree_flatten(mx.load("optim.safetensors")))
+```
+
+(Save the trees as separate files — `save_safetensors` wants a flat dict of arrays, and the optimizer state may contain non-array entries like the step count, hence the `isinstance` filter.)
 
 Always save after training — and save the *architecture config* (layer sizes) alongside, since weights alone don't tell you how to rebuild the model. Exercise 5 in [chapter 11](11-pitfalls-and-exercises.md) walks through a full save/load round-trip.
 
