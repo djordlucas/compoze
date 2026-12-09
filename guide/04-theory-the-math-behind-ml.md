@@ -1,0 +1,51 @@
+# 4. Theory: The Math Behind ML
+
+## 4.1 The Core Idea
+
+Machine learning = **learning a function from data**. Formally:
+
+- We have data `D = {(xᵢ, yᵢ)}` drawn from some unknown distribution.
+- We pick a **model** `f(x; θ)` — a family of functions parameterized by θ (weights).
+- We pick a **loss** `L(θ) = (1/n) Σ ℓ(f(xᵢ; θ), yᵢ)` measuring how wrong the model is on D.
+- We **optimize**: find θ* that minimizes L. Usually there's no closed-form solution, so we use iterative gradient-based methods.
+
+Everything else — neural nets, transformers, diffusion models — is a variation on this loop.
+
+## 4.2 Linear Regression
+
+Model: `ŷ = Xw + b` — predict a continuous value. With one feature this is just a line `ŷ = wx + b`, which makes it the perfect first model: you can plot it and *see* the learning happen.
+
+Loss: **mean squared error** `L = (1/n) Σ (ŷᵢ - yᵢ)²`. MSE is convex in (w, b), so gradient descent is guaranteed to reach the global minimum.
+
+## 4.3 Logistic Regression
+
+Model: `ŷ = σ(Xw + b)` where σ(z) = 1/(1+e⁻ᶻ) is the sigmoid — predict a probability of class 1.
+
+Loss: **binary cross-entropy** `L = -(1/n) Σ [yᵢ log ŷᵢ + (1-yᵢ) log(1-ŷᵢ)]`. Cross-entropy (rather than MSE) gives well-behaved gradients for probabilities.
+
+## 4.4 Gradient Descent and Backpropagation
+
+The workhorse of training. Update rule:
+
+```
+θ ← θ - η · ∇L(θ)
+```
+
+where η is the learning rate and ∇L is the gradient of the loss with respect to the parameters.
+
+**How do we get ∇L?** By the **chain rule**, applied backwards through the computation graph — this is *backpropagation*. If `L` depends on `z`, which depends on `w`, then `∂L/∂w = (∂L/∂z)(∂z/∂w)`. Each operation in MLX knows its own local derivative, so autograd just multiplies these local derivatives backwards. You never write a gradient by hand; MLX's `mx.grad` does it.
+
+## 4.5 Loss Landscapes, Underfitting and Overfitting
+
+Picture L(θ) as a landscape over parameter space. Gradient descent rolls a ball downhill. For linear models the landscape is a simple bowl; for deep networks it's rugged with many local minima — but in high dimensions, most minima are nearly as good as the global one.
+
+Two failure modes to recognize:
+
+- **Underfitting** (high bias): the model is too simple to capture the pattern. Training loss stays high.
+- **Overfitting** (high variance): the model memorizes noise. Training loss is low but **validation loss** is high.
+
+The fix for overfitting: more data, simpler model, or regularization. Always evaluate on a held-out **validation set** the model never trained on.
+
+---
+
+[← Previous: Core Concepts](03-core-concepts.md) | [Next: Your First Model →](05-first-model-linear-regression.md)

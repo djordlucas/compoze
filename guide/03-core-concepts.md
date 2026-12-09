@@ -1,0 +1,44 @@
+# 3. Core Concepts
+
+## 3.1 Arrays
+
+Everything in MLX starts with `mx.array`:
+
+```python
+import mlx.core as mx
+
+a = mx.array([[1.0, 2.0], [3.0, 4.0]])  # 2x2 matrix
+b = mx.array([10.0, 20.0])               # vector
+print(a.shape)   # (2, 2)
+print(a.dtype)   # float32
+print(a @ b)     # matrix-vector product: array([50., 110.])
+```
+
+Common dtypes: `float32` (default), `float16`, `bfloat16`, `int32`, `bool`.
+
+## 3.2 Lazy Evaluation
+
+MLX doesn't compute immediately — it builds a graph and evaluates on demand:
+
+```python
+x = mx.array([1.0, 2.0, 3.0])
+y = x * 2
+z = y + 1
+print(z)        # only NOW does the computation happen
+mx.eval(z)      # force evaluation explicitly
+```
+
+This lets MLX fuse and optimize operations before running them.
+
+## 3.3 Devices
+
+```python
+mx.default_device()            # usually mx.gpu on Apple Silicon
+x = mx.array([1.0], device=mx.cpu)  # place on CPU explicitly
+```
+
+On Apple Silicon, the GPU is the default and shares memory with the CPU.
+
+---
+
+[← Previous: Prerequisites and Setup](02-prerequisites-and-setup.md) | [Next: Theory: The Math Behind ML →](04-theory-the-math-behind-ml.md)
