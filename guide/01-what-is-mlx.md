@@ -8,7 +8,7 @@ MLX is a NumPy-like array framework developed by Apple Research, optimized for A
 - **Familiar API**: if you know NumPy, you already know most of MLX.
 - **Automatic differentiation**: `mx.grad` computes gradients for you.
 
-**Why MLX for learning ML?** Because it runs natively and fast on a Mac, with an API close enough to NumPy/PyTorch that concepts transfer directly, yet small enough that you can read and understand every piece.
+**Why MLX for learning ML?** Because it runs natively and fast on a Mac, with an API close enough to NumPy/PyTorch that concepts transfer directly, yet small enough that you can read and understand every piece. [Chapter 3](03-core-concepts.md) shows the primitives in code, and [chapter 4](04-theory-the-math-behind-ml.md) covers the math you'll need.
 
 ---
 

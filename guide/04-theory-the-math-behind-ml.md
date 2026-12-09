@@ -14,7 +14,7 @@ Everything else — neural nets, transformers, diffusion models — is a variati
 
 ## 4.2 Linear Regression
 
-Model: `ŷ = Xw + b` — predict a continuous value. With one feature this is just a line `ŷ = wx + b`, which makes it the perfect first model: you can plot it and *see* the learning happen.
+Model: `ŷ = Xw + b` — predict a continuous value. With one feature this is just a line `ŷ = wx + b`, which makes it the perfect first model: you can plot it and *see* the learning happen. You'll implement exactly this in [chapter 5](05-first-model-linear-regression.md).
 
 Loss: **mean squared error** `L = (1/n) Σ (ŷᵢ - yᵢ)²`. MSE is convex in (w, b), so gradient descent is guaranteed to reach the global minimum.
 
@@ -22,7 +22,7 @@ Loss: **mean squared error** `L = (1/n) Σ (ŷᵢ - yᵢ)²`. MSE is convex in (
 
 Model: `ŷ = σ(Xw + b)` where σ(z) = 1/(1+e⁻ᶻ) is the sigmoid — predict a probability of class 1.
 
-Loss: **binary cross-entropy** `L = -(1/n) Σ [yᵢ log ŷᵢ + (1-yᵢ) log(1-ŷᵢ)]`. Cross-entropy (rather than MSE) gives well-behaved gradients for probabilities.
+Loss: **binary cross-entropy** `L = -(1/n) Σ [yᵢ log ŷᵢ + (1-yᵢ) log(1-ŷᵢ)]`. Cross-entropy (rather than MSE) gives well-behaved gradients for probabilities. [Chapter 8](08-logistic-regression.md) trains this model on real data.
 
 ## 4.4 Gradient Descent and Backpropagation
 
@@ -34,7 +34,7 @@ The workhorse of training. Update rule:
 
 where η is the learning rate and ∇L is the gradient of the loss with respect to the parameters.
 
-**How do we get ∇L?** By the **chain rule**, applied backwards through the computation graph — this is *backpropagation*. If `L` depends on `z`, which depends on `w`, then `∂L/∂w = (∂L/∂z)(∂z/∂w)`. Each operation in MLX knows its own local derivative, so autograd just multiplies these local derivatives backwards. You never write a gradient by hand; MLX's `mx.grad` does it.
+**How do we get ∇L?** By the **chain rule**, applied backwards through the computation graph — this is *backpropagation*. If `L` depends on `z`, which depends on `w`, then `∂L/∂w = (∂L/∂z)(∂z/∂w)`. Each operation in MLX knows its own local derivative, so autograd just multiplies these local derivatives backwards. You never write a gradient by hand; MLX's `mx.grad` does it — [chapter 5](05-first-model-linear-regression.md) shows the first working example, and [chapter 7](07-the-training-loop.md) generalizes it into a reusable loop.
 
 ## 4.5 Loss Landscapes, Underfitting and Overfitting
 
@@ -45,7 +45,7 @@ Two failure modes to recognize:
 - **Underfitting** (high bias): the model is too simple to capture the pattern. Training loss stays high.
 - **Overfitting** (high variance): the model memorizes noise. Training loss is low but **validation loss** is high.
 
-The fix for overfitting: more data, simpler model, or regularization. Always evaluate on a held-out **validation set** the model never trained on.
+The fix for overfitting: more data, simpler model, or regularization (see [chapter 9](09-losses-metrics-optimizers.md)). Always evaluate on a held-out **validation set** the model never trained on.
 
 ---
 

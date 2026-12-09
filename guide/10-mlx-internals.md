@@ -26,7 +26,7 @@ model = MLP()
 model.load_weights("model.safetensors")
 ```
 
-Always save after training — and save the *architecture config* (layer sizes) alongside, since weights alone don't tell you how to rebuild the model.
+Always save after training — and save the *architecture config* (layer sizes) alongside, since weights alone don't tell you how to rebuild the model. Exercise 5 in [chapter 11](11-pitfalls-and-exercises.md) walks through a full save/load round-trip.
 
 ## 10.3 Reproducibility
 

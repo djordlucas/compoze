@@ -1,7 +1,7 @@
 # 7. The Training Loop
 
 > **In this chapter:** The reusable training-loop skeleton every model in this guide shares, plus `mx.eval` and speed tips.
-Every training run is the same skeleton: **forward → loss → gradients → update**. Here it is as a reusable function with mini-batching and a validation pass:
+Every training run is the same skeleton: **forward → loss → gradients → update**. Here it is as a reusable function with mini-batching and a validation pass — the same loop used by the examples in [chapter 6](06-mlx-nn-modules.md) and [chapter 8](08-logistic-regression.md):
 
 ```python
 import mlx.core as mx
@@ -50,7 +50,7 @@ MLX is lazy: nothing computes until you read a value (`.item()`, `print`) or cal
   step = mx.compile(lambda m, x, y: loss_and_grad(m, x, y))
   ```
 - **Mixed precision**: use `bfloat16`/`float16` arrays for large models to halve memory and increase throughput.
-- **Quantization**: `mlx.nn.quantize(model, bits=4)` shrinks a trained model ~8× for cheap local inference.
+- **Quantization**: `mlx.nn.quantize(model, bits=4)` shrinks a trained model ~8× for cheap local inference. See [chapter 10](10-mlx-internals.md) for saving the trained weights.
 
 ---
 
