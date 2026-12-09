@@ -35,6 +35,12 @@ model = MLP(1, 16, 1)
 
 **Why an activation?** Stacked linear layers collapse into a single linear layer. Nonlinear activations like ReLU between layers are what give neural networks their expressive power.
 
+**Why random initialization?** If every weight started at zero, all hidden units in a layer would compute the same thing and receive the same gradient — they'd stay identical forever (the *symmetry problem*), and the network would behave like a single unit. MLX layers therefore initialize weights randomly by default. You can re-initialize everything explicitly, e.g. small uniform noise:
+
+```python
+model.apply(lambda p: nn.init.uniform(low=-0.1, high=0.1)(p))
+```
+
 ## 6.1 A Complete MLP Example (nonlinear data)
 
 ```python
@@ -88,6 +94,8 @@ print(f"final loss = {loss.item():.5f}  (started near ~1.0)")
 | `nn.LayerNorm`, `nn.Dropout` | Regularization / stabilization |
 | `nn.Embedding` | Lookup table (for tokens) |
 | `nn.Softmax` / `mx.softmax` | Probabilities |
+
+**Key points:** `nn.Module` holds parameters as a pytree; activations give networks nonlinearity; weights must be initialized randomly to break symmetry.
 
 ---
 

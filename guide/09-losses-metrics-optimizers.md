@@ -44,6 +44,8 @@ optimizer = optim.Adam(learning_rate=schedule)
 
 **Weight decay** (L2 regularization): add `λ·||θ||²` to the loss, or use `optim.AdamW(weight_decay=1e-4)` (the decoupled variant — plain `optim.Adam` has no `weight_decay` argument). Shrinks weights toward zero, fighting overfitting.
 
+**Key points:** Pick the loss for the task, a metric for the goal; Adam is the forgiving default, SGD+momentum the simple one; decay η over time.
+
 ---
 
 [← Previous: Logistic Regression](08-logistic-regression.md) | [Next: MLX Internals →](10-mlx-internals.md)

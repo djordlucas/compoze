@@ -27,6 +27,8 @@ If `default_device()` doesn't print `gpu`, you're not running on Apple Silicon (
 
 All examples in this guide are complete, runnable Python scripts — save them as `.py` files and run with `python file.py`.
 
+**Key points:** Mac + Apple Silicon, Python 3.9+, `pip install mlx` in a venv; verify with `mx.default_device()`.
+
 ---
 
 [← Previous: What is MLX?](01-what-is-mlx.md) | [Next: Core Concepts →](03-core-concepts.md)

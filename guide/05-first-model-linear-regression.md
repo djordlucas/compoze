@@ -40,7 +40,20 @@ print(f"learned: y = {w.item():.3f}x + {b.item():.3f}  (true: 3x + 7)")
 print(f"validation R² = {r2.item():.4f}")
 ```
 
+**Sanity check against the closed-form solution:** linear regression with MSE has an exact solution — the normal equations `θ = (XᵀX)⁻¹Xᵀy`. You can compute it directly and compare with what gradient descent learned:
+
+```python
+# Augment X with a ones column so the bias is just another weight
+Xa = mx.concatenate([X_train, mx.ones((n_train, 1))], axis=1)
+theta_closed = mx.linalg.solve(Xa.T @ Xa, Xa.T @ y_train)
+print(f"closed-form: w = {theta_closed[0].item():.3f}, b = {theta_closed[1].item():.3f}")
+```
+
+Both should agree to ~3 decimal places (gradient descent converges to the same minimum because the MSE bowl is convex). When a problem *has* a closed form, use it to validate your training loop — a powerful debugging trick.
+
 **Reading the output:** the learned slope/intercept should be close to 3 and 7, and R² close to 1. If the loss diverges (prints `inf`/`nan`), your learning rate is too high — lower it. If it barely moves, raise it. This knob, η, is the single most important hyperparameter in training (more on choosing it in [chapter 9](09-losses-metrics-optimizers.md)). The hand-rolled loop above becomes a reusable function in [chapter 7](07-the-training-loop.md), and the `mx.value_and_grad` call here is the same one `nn.value_and_grad` wraps in [chapter 6](06-mlx-nn-modules.md).
+
+**Key points:** First working model: hand-rolled GD with `mx.value_and_grad`, validated by R² and cross-checked against the closed-form solution.
 
 ---
 

@@ -3,6 +3,17 @@
 > **In this chapter:** The failure modes you'll actually hit, gradient clipping, and hands-on exercises with expected outcomes.
 ## 11.1 Pitfalls
 
+**Debugging checklist** — when something looks wrong, work through this in order:
+
+1. Print shapes of every intermediate (`.shape`) — most bugs are broadcasting/shape bugs.
+2. Print one gradient (`tree_flatten(grads)[0]`) — are they nonzero and finite?
+3. Confirm the loop actually runs: is `mx.eval` called each step (see [chapter 7](07-the-training-loop.md) §7.2)?
+4. Check the loss on a *single* batch with a tiny learning rate — can it overfit 32 examples?
+5. Compare against a closed-form or trivial baseline if one exists (see [chapter 5](05-first-model-linear-regression.md)).
+6. Only then suspect the learning rate / architecture / data.
+
+| Symptom | Likely cause | Fix |
+
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Loss is `nan`/`inf` | Learning rate too high, or exploding gradients | Lower η; clip gradients (see below) |
@@ -32,11 +43,19 @@ Each exercise lists what you should observe — if you don't, revisit the linked
 
 1. **Linear regression**: change the true function to `y = -2x + 1` and rerun [chapter 5](05-first-model-linear-regression.md). Does it still converge? What if you set `lr = 10`? *(Expect: still converges to ≈ -2 and ≈ 1; with `lr = 10` the loss diverges to `nan`.)*
 2. **MLP capacity**: in [chapter 6.1](06-mlx-nn-modules.md), shrink the hidden size from 32 to 2. Watch the loss — this is underfitting in action. Then try 128. *(Expect: hidden=2 plateaus at a high loss; hidden=128 fits as well as 32.)*
-3. **XOR**: generate the 4 XOR points and train an MLP (2→8→1). Confirm a single `nn.Linear` fails but the MLP succeeds. *(Expect: linear tops out near 50% accuracy; the MLP reaches 100%.)*
+3. **XOR**: generate the 4 XOR points and train an MLP (2→8→1). Confirm a single `nn.Linear` fails but the MLP succeeds. *(Expect: linear tops out near 50% accuracy; the MLP reaches 100%.)* Skeleton:
+
+   ```python
+   X = mx.array([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
+   y = mx.array([[0.], [1.], [1.], [0.]])
+   # MLP: nn.Linear(2, 8) -> relu -> nn.Linear(8, 1), BCE loss on logits
+   ```
 4. **Optimizers**: train the [logistic regression](08-logistic-regression.md) with SGD vs Adam and compare steps-to-convergence. *(Expect: Adam converges in far fewer steps at the same learning rate.)*
 5. **Save/load**: train the MLP, save weights with `mx.save_safetensors`, reload into a fresh model, and verify identical predictions. *(Expect: exactly equal outputs.)*
 6. **Learning-rate sweep**: rerun chapter 5 with `lr` in {0.001, 0.01, 0.1, 1.0} and plot or print final loss for each. *(Expect: too small barely learns, too large diverges — there's a sweet spot in between.)*
 7. **Multi-class**: extend [chapter 8](08-logistic-regression.md) to three Gaussian blobs with `nn.Linear(2, 3)` + `nn.losses.cross_entropy(logits, y_onehot, reduction="mean")`. *(Expect: ~100% accuracy; watch that targets are one-hot for cross-entropy.)*
+
+**Key points:** Debug shapes → grads → eval → tiny-batch overfit → baseline; clip gradients; the exercises consolidate every chapter.
 
 ---
 

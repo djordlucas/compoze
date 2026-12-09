@@ -48,7 +48,14 @@ print(z)        # only NOW does the computation happen
 mx.eval(z)      # force evaluation explicitly
 ```
 
-This lets MLX fuse and optimize operations before running them.
+Conceptually, those three lines build a small graph, evaluated only at the end:
+
+```
+x ──► (*2) ──► y ──► (+1) ──► z ──► print/eval
+        ▲___________________________┘   (z depends on both ops)
+```
+
+This lets MLX fuse and optimize operations before running them — e.g. `x * 2 + 1` can run as a single fused kernel instead of two passes over memory.
 
 ## 3.3 Devices
 
@@ -59,6 +66,8 @@ mx.set_default_device(mx.gpu)
 ```
 
 On Apple Silicon, the GPU is the default and shares memory with the CPU — you rarely need to touch this, but the switch is there for debugging.
+
+**Key points:** `mx.array` + NumPy-style ops, lazy evaluation (graph runs on demand), GPU as default device with unified memory.
 
 ---
 
