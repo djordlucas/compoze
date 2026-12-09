@@ -68,6 +68,8 @@ mx.random.seed(42)
 
 This makes `mx.random` draws deterministic, so your experiments are repeatable.
 
+**Key points:** Parameters are a pytree; save weights + architecture config with safetensors (strict load); seed everything for reproducibility.
+
 ---
 
 [← Previous: Losses, Metrics, Optimizers](09-losses-metrics-optimizers.md) | [Next: Pitfalls and Exercises →](11-pitfalls-and-exercises.md)

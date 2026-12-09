@@ -78,6 +78,8 @@ MLX is lazy: nothing computes until you read a value (`.item()`, `print`) or cal
 - **Mixed precision**: use `bfloat16`/`float16` arrays for large models to halve memory and increase throughput.
 - **Quantization**: `mlx.nn.quantize(model, bits=4)` shrinks a trained model ~8× for cheap local inference. See [chapter 10](10-mlx-internals.md) for saving the trained weights.
 
+**Key points:** forward → loss → grads → update, batched per epoch with `mx.eval`; log val loss and grad norm; checkpoint best-val weights.
+
 ---
 
 [← Previous: `mlx.nn` Modules](06-mlx-nn-modules.md) | [Next: Logistic Regression →](08-logistic-regression.md)

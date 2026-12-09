@@ -53,6 +53,8 @@ Both should agree to ~3 decimal places (gradient descent converges to the same m
 
 **Reading the output:** the learned slope/intercept should be close to 3 and 7, and R² close to 1. If the loss diverges (prints `inf`/`nan`), your learning rate is too high — lower it. If it barely moves, raise it. This knob, η, is the single most important hyperparameter in training (more on choosing it in [chapter 9](09-losses-metrics-optimizers.md)). The hand-rolled loop above becomes a reusable function in [chapter 7](07-the-training-loop.md), and the `mx.value_and_grad` call here is the same one `nn.value_and_grad` wraps in [chapter 6](06-mlx-nn-modules.md).
 
+**Key points:** First working model: hand-rolled GD with `mx.value_and_grad`, validated by R² and cross-checked against the closed-form solution.
+
 ---
 
 [← Previous: Theory](04-theory-the-math-behind-ml.md) | [Next: Using `mlx.nn` Modules →](06-mlx-nn-modules.md)

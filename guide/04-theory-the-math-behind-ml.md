@@ -60,6 +60,8 @@ Two failure modes to recognize:
 
 The fix for overfitting: more data, simpler model, or regularization (see [chapter 9](09-losses-metrics-optimizers.md)). Always evaluate on a held-out **validation set** the model never trained on. In bigger projects you split data three ways: **train** (fit the weights), **validation** (tune hyperparameters like η and model size), and **test** (a final, untouched check reported once) — never tune on the test set, or you're fooling yourself.
 
+**Key points:** Learning = minimizing a loss over data with gradient descent; backprop = chain rule backwards; watch the validation set to catch overfitting.
+
 ---
 
 [← Previous: Core Concepts](03-core-concepts.md) | [Next: Your First Model →](05-first-model-linear-regression.md)

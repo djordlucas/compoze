@@ -55,6 +55,8 @@ Each exercise lists what you should observe — if you don't, revisit the linked
 6. **Learning-rate sweep**: rerun chapter 5 with `lr` in {0.001, 0.01, 0.1, 1.0} and plot or print final loss for each. *(Expect: too small barely learns, too large diverges — there's a sweet spot in between.)*
 7. **Multi-class**: extend [chapter 8](08-logistic-regression.md) to three Gaussian blobs with `nn.Linear(2, 3)` + `nn.losses.cross_entropy(logits, y_onehot, reduction="mean")`. *(Expect: ~100% accuracy; watch that targets are one-hot for cross-entropy.)*
 
+**Key points:** Debug shapes → grads → eval → tiny-batch overfit → baseline; clip gradients; the exercises consolidate every chapter.
+
 ---
 
 [← Previous: MLX Internals](10-mlx-internals.md) | [Next: Key Theory Takeaways →](12-key-theory-takeaways.md)

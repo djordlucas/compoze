@@ -95,6 +95,8 @@ print(f"final loss = {loss.item():.5f}  (started near ~1.0)")
 | `nn.Embedding` | Lookup table (for tokens) |
 | `nn.Softmax` / `mx.softmax` | Probabilities |
 
+**Key points:** `nn.Module` holds parameters as a pytree; activations give networks nonlinearity; weights must be initialized randomly to break symmetry.
+
 ---
 
 [← Previous: Linear Regression](05-first-model-linear-regression.md) | [Next: The Training Loop →](07-the-training-loop.md)

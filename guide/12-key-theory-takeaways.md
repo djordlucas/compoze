@@ -10,6 +10,8 @@
 | 5 | **Lazy evaluation + graph fusion + unified memory** is why MLX is fast on Apple Silicon without host/device copies. | [Ch. 1](01-what-is-mlx.md), [Ch. 3](03-core-concepts.md), [Ch. 7](07-the-training-loop.md) |
 | 6 | **Small models first**: linear/logistic regression and tiny MLPs teach every core mechanic — data, loss, gradients, optimization, evaluation — before you scale to transformers. | [Ch. 5](05-first-model-linear-regression.md), [Ch. 6](06-mlx-nn-modules.md), [Ch. 8](08-logistic-regression.md) |
 
+**Key points:** The six core ideas, each mapped to the chapter that teaches it.
+
 ---
 
 [← Previous: Pitfalls and Exercises](11-pitfalls-and-exercises.md) | [Next: Where to Go Next →](13-where-to-go-next.md)

@@ -13,6 +13,8 @@ A suggested roadmap, smallest to largest:
 
 Resources: [official MLX docs](https://ml-explore.github.io/mlx/build/html/index.html), [MLX examples repo](https://github.com/ml-explore/mlx-examples), and the [MLX paper](https://arxiv.org/abs/2402.12226).
 
+**Key points:** Scale up: MNIST MLP → CNN → tiny transformer → small LM → quantize; load real data via NumPy/CSV and normalize it.
+
 ---
 
 [← Previous: Key Theory Takeaways](12-key-theory-takeaways.md) | [Appendix A: Glossary →](appendix-a-glossary.md)

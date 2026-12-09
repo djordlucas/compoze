@@ -63,6 +63,8 @@ for gy in range(10, -11, -2):
 
 **Interpretation:** a linear model draws a straight decision boundary (`w₁x₁ + w₂x₂ + b = 0`). For this blob data that's exactly right, so accuracy should be ~100%. When a straight line *can't* separate the data (e.g. XOR), you need a nonlinear model — which is the MLP from [chapter 6](06-mlx-nn-modules.md).
 
+**Key points:** Sigmoid + binary cross-entropy for classification; always shuffle before splitting; judge with a confusion matrix, not just accuracy.
+
 ---
 
 [← Previous: The Training Loop](07-the-training-loop.md) | [Next: Losses, Metrics, Optimizers →](09-losses-metrics-optimizers.md)

@@ -67,6 +67,8 @@ mx.set_default_device(mx.gpu)
 
 On Apple Silicon, the GPU is the default and shares memory with the CPU — you rarely need to touch this, but the switch is there for debugging.
 
+**Key points:** `mx.array` + NumPy-style ops, lazy evaluation (graph runs on demand), GPU as default device with unified memory.
+
 ---
 
 [← Previous: Prerequisites and Setup](02-prerequisites-and-setup.md) | [Next: Theory: The Math Behind ML →](04-theory-the-math-behind-ml.md)
