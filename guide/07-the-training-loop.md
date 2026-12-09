@@ -13,18 +13,23 @@ def train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer,
     n = X_train.shape[0]
 
     for epoch in range(epochs):
-        # Shuffle and slice into mini-batches each epoch
+        # Shuffle and slice into mini-batches each epoch.
+        # Mini-batches are cheaper than full-batch gradients and their
+        # noise often regularizes — see 4.4 in chapter 4.
         idx = mx.random.permutation(n)
+        train_loss, n_batches = 0.0, 0
         for i in range(0, n, batch_size):
             b = idx[i:i + batch_size]
             loss, grads = loss_and_grad(model, X_train[b], y_train[b])
             optimizer.update(model, grads)
             mx.eval(model.parameters(), loss)   # force the lazy graph to run
+            train_loss += loss.item()
+            n_batches += 1
 
         # Validation pass (no gradients, no updates)
         val_loss = loss_fn(model, X_val, y_val)
         mx.eval(val_loss)
-        print(f"epoch {epoch}: train batch loss {loss.item():.4f}, "
+        print(f"epoch {epoch}: train loss {train_loss / n_batches:.4f}, "
               f"val loss {val_loss.item():.4f}")
     return model
 ```
@@ -39,11 +44,15 @@ optimizer = optim.SGD(learning_rate=0.1)
 train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer)
 ```
 
-## 7.1 Why `mx.eval`?
+## 7.1 Reading the loop: mini-batches and early stopping
+
+Two things to notice in the output: the **train loss is now averaged over all batches** in the epoch (the last batch's loss alone is noisy), and the **val loss** is your generalization signal. If val loss starts rising while train loss keeps falling, you're overfitting (see [chapter 4](04-theory-the-math-behind-ml.md) §4.5) — stop training at that point (**early stopping**) and keep the best-validation weights, e.g. by saving them whenever val loss improves (see [chapter 10](10-mlx-internals.md)).
+
+## 7.2 Why `mx.eval`?
 
 MLX is lazy: nothing computes until you read a value (`.item()`, `print`) or call `mx.eval`. Inside the loop we call `mx.eval` so each iteration actually executes — otherwise the graph would grow unboundedly and nothing would train. A common bug is forgetting this and watching memory climb.
 
-## 7.2 Speeding things up
+## 7.3 Speeding things up
 
 - **`mx.compile(fn)`** traces and fuses a function into an optimized graph — often a big speedup for the training step:
   ```python

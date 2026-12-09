@@ -18,11 +18,20 @@ The optimizer and `nn.value_and_grad` work on this tree transparently — gradie
 ## 10.2 Saving and loading weights
 
 ```python
+import json
+
 # Save (safetensors format)
 mx.save_safetensors("model.safetensors", model.parameters())
 
+# Save the architecture config alongside, so the model can be rebuilt
+config = {"hidden_dim": 32, "out_dim": 1}
+with open("config.json", "w") as f:
+    json.dump(config, f)
+
 # Load into a fresh model of the same architecture
-model = MLP()
+with open("config.json") as f:
+    config = json.load(f)
+model = MLP(in_dim=1, hidden_dim=config["hidden_dim"], out_dim=config["out_dim"])
 model.load_weights("model.safetensors")
 ```
 
