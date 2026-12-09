@@ -6,7 +6,7 @@ We focus on **small models** and **theory first** — you'll understand every pi
 
 **How to read this guide:** chapters 1–4 build the mental model (what MLX is, the core primitives, the math). Chapters 5–10 are hands-on — every code block is a complete, runnable script. Chapters 11–13 wrap up with pitfalls, exercises, and a roadmap. Read in order the first time; afterwards, use the index below to jump.
 
-**Prerequisites:** a Mac with Apple Silicon, Python 3.9+, and basic Python/NumPy familiarity — details in [chapter 2](guide/02-prerequisites-and-setup.md).
+**Prerequisites:** Python 3.9+ and basic Python/NumPy familiarity; best on a Mac with Apple Silicon (MLX also has Linux CPU/CUDA builds) — details in [chapter 2](guide/02-prerequisites-and-setup.md).
 
 The guide is split into chapters, one file each:
 
