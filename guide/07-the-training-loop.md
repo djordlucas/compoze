@@ -9,8 +9,12 @@ import mlx.nn as nn
 
 def train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer,
           epochs=10, batch_size=32):
+    from mlx.utils import tree_flatten, tree_map
+
     loss_and_grad = nn.value_and_grad(model, loss_fn)
     n = X_train.shape[0]
+    best_val = float("inf")
+    best_params = None
 
     for epoch in range(epochs):
         # Shuffle and slice into mini-batches each epoch.
@@ -29,8 +33,21 @@ def train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer,
         # Validation pass (no gradients, no updates)
         val_loss = loss_fn(model, X_val, y_val)
         mx.eval(val_loss)
+        val = val_loss.item()
+
+        # Gradient norm: a cheap health check — spikes precede nan/inf
+        grad_norm = mx.sqrt(sum(mx.sum(g * g) for _, g in tree_flatten(grads))).item()
+
+        # Early stopping: keep the weights with the best validation loss
+        if val < best_val:
+            best_val = val
+            best_params = tree_map(lambda p: p, model.parameters())
+
         print(f"epoch {epoch}: train loss {train_loss / n_batches:.4f}, "
-              f"val loss {val_loss.item():.4f}")
+              f"val loss {val:.4f}, grad norm {grad_norm:.3f}")
+
+    if best_params is not None:
+        model.update(best_params)   # restore best-validation weights
     return model
 ```
 
@@ -46,7 +63,7 @@ train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer)
 
 ## 7.1 Reading the loop: mini-batches and early stopping
 
-Two things to notice in the output: the **train loss is now averaged over all batches** in the epoch (the last batch's loss alone is noisy), and the **val loss** is your generalization signal. If val loss starts rising while train loss keeps falling, you're overfitting (see [chapter 4](04-theory-the-math-behind-ml.md) §4.5) — stop training at that point (**early stopping**) and keep the best-validation weights, e.g. by saving them whenever val loss improves (see [chapter 10](10-mlx-internals.md)).
+Three things to notice in the output: the **train loss is averaged over all batches** in the epoch (a single batch's loss is noisy), the **val loss** is your generalization signal, and the **grad norm** is a cheap health check — a sudden spike usually precedes `nan`/`inf` (see the pitfalls table in [chapter 11](11-pitfalls-and-exercises.md)). If val loss starts rising while train loss keeps falling, you're overfitting (see [chapter 4](04-theory-the-math-behind-ml.md) §4.5) — the loop above already handles this with **early stopping**: it keeps the weights from the best-validation epoch and restores them at the end.
 
 ## 7.2 Why `mx.eval`?
 
