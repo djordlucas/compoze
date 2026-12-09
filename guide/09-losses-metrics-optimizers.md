@@ -1,6 +1,7 @@
 # 9. Losses, Metrics, and Optimizers
 
 > **In this chapter:** The loss functions, metrics, and optimizers you'll reach for, and when to use each.
+
 ## 9.1 Losses (what we minimize)
 
 | Loss | Formula (per example) | MLX call | Use for |
@@ -72,7 +73,7 @@ Hyperparameters (η, batch size, layers, weight decay) are chosen, not learned �
 1. **Learning rate first** — it matters most. Use the [learning-rate range test](https://arxiv.org/abs/1803.09820): train for ~100 steps while increasing η from 1e-7 to 10, plot loss vs η, and pick the point where the loss drops fastest (typically 10–100× smaller than where it diverges).
 2. Then batch size, model size, and weight decay — usually in that order of impact.
 3. Prefer **random search over grid search** when you have several hyperparameters: with a fixed budget, random search finds good regions faster.
-4. Log every run (hyperparameters + val metric) — a simple text file or spreadsheet is enough to start.
+4. Log every run (hyperparameters + validation metric) — a simple text file or spreadsheet is enough to start.
 
 **Key points:** Pick the loss for the task, a metric for the goal; Adam is the forgiving default, SGD+momentum the simple one; decay η over time.
 

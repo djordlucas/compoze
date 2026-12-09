@@ -1,6 +1,7 @@
 # 10. MLX Internals: Parameter Trees, Saving, Reproducibility
 
 > **In this chapter:** How parameters are stored as a tree, how to save and load weights, and how to make runs reproducible.
+
 ## 10.1 Parameters are a tree
 
 `model.parameters()` returns a **nested dict** of arrays (a "pytree"). Utilities in `mlx.utils` manipulate it:
@@ -37,7 +38,7 @@ model.load_weights("model.safetensors")  # strict=True by default: errors on mis
 
 `load_weights` is **strict by default** — if the file's keys don't exactly match the model's parameter tree, it raises instead of silently loading partial weights. That's a feature: a mismatch usually means the architecture config is wrong.
 
-## 10.2.1 Resuming training: save the optimizer state too
+## 10.3 Resuming training: save the optimizer state too
 
 An optimizer like Adam keeps running averages of gradients (`optimizer.state` — step count, learning rate, per-parameter moments). To resume an interrupted run exactly, save that tree alongside the weights and restore it:
 
@@ -58,7 +59,7 @@ optimizer.state = tree_unflatten(tree_flatten(mx.load("optim.safetensors")))
 
 Always save after training — and save the *architecture config* (layer sizes) alongside, since weights alone don't tell you how to rebuild the model. Exercise 5 in [chapter 11](11-pitfalls-and-exercises.md) walks through a full save/load round-trip.
 
-## 10.3 Reproducibility
+## 10.4 Reproducibility
 
 Seed everything at the top of your script:
 

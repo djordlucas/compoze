@@ -1,6 +1,7 @@
 # 11. Common Pitfalls and Exercises
 
 > **In this chapter:** The failure modes you'll actually hit, gradient clipping, and hands-on exercises with expected outcomes.
+
 ## 11.1 Pitfalls
 
 **Debugging checklist** — when something looks wrong, work through this in order:
@@ -11,8 +12,6 @@
 4. Check the loss on a *single* batch with a tiny learning rate — can it overfit 32 examples?
 5. Compare against a closed-form or trivial baseline if one exists (see [chapter 5](05-first-model-linear-regression.md)).
 6. Only then suspect the learning rate / architecture / data.
-
-| Symptom | Likely cause | Fix |
 
 | Symptom | Likely cause | Fix |
 |---|---|---|

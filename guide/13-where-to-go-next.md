@@ -1,6 +1,7 @@
 # 13. Where to Go Next
 
 > **In this chapter:** A concrete roadmap for scaling up from here, from MNIST to a tiny transformer.
+
 A suggested roadmap, smallest to largest:
 
 1. **MNIST with an MLP** — load the digits, train `784 → 128 → 10` with cross-entropy, target >97% accuracy. *Resource: [mlx-examples MNIST](https://github.com/ml-explore/mlx-examples/tree/main/mnist).*

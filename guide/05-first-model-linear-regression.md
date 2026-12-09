@@ -1,6 +1,7 @@
 # 5. Your First Model in MLX: Linear Regression
 
 > **In this chapter:** A complete, runnable linear regression trained with `mx.value_and_grad`, from data to validation score.
+
 ```python
 import mlx.core as mx
 
@@ -51,7 +52,7 @@ print(f"closed-form: w = {theta_closed[0].item():.3f}, b = {theta_closed[1].item
 
 Both should agree to ~3 decimal places (gradient descent converges to the same minimum because the MSE bowl is convex). When a problem *has* a closed form, use it to validate your training loop — a powerful debugging trick.
 
-**The same model, 8 lines shorter with `mlx.nn`:** everything above — parameters, gradient, update — is what `nn.Linear` + `nn.value_and_grad` + an optimizer package up (full treatment in [chapter 6](06-mlx-nn-modules.md)):
+**The same model, more compactly with `mlx.nn`:** everything above — parameters, gradient, update — is what `nn.Linear` + `nn.value_and_grad` + an optimizer package up (full treatment in [chapter 6](06-mlx-nn-modules.md)):
 
 ```python
 import mlx.core as mx

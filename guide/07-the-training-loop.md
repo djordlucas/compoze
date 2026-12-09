@@ -1,6 +1,7 @@
 # 7. The Training Loop
 
 > **In this chapter:** The reusable training-loop skeleton every model in this guide shares, plus `mx.eval` and speed tips.
+
 Every training run is the same skeleton: **forward → loss → gradients → update**. Here it is as a reusable function with mini-batching and a validation pass — the same loop used by the examples in [chapter 6](06-mlx-nn-modules.md) and [chapter 8](08-logistic-regression.md):
 
 ```python
@@ -19,7 +20,7 @@ def train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer,
     for epoch in range(epochs):
         # Shuffle and slice into mini-batches each epoch.
         # Mini-batches are cheaper than full-batch gradients and their
-        # noise often regularizes — see 4.4 in chapter 4.
+        # noise often regularizes — see chapter 4, section 4.4.
         idx = mx.random.permutation(n)
         train_loss, n_batches = 0.0, 0
         for i in range(0, n, batch_size):
@@ -63,7 +64,7 @@ train(model, X_train, y_train, X_val, y_val, loss_fn, optimizer)
 
 ## 7.1 Reading the loop: mini-batches and early stopping
 
-Three things to notice in the output: the **train loss is averaged over all batches** in the epoch (a single batch's loss is noisy), the **val loss** is your generalization signal, and the **grad norm** is a cheap health check — a sudden spike usually precedes `nan`/`inf` (see the pitfalls table in [chapter 11](11-pitfalls-and-exercises.md)). If val loss starts rising while train loss keeps falling, you're overfitting (see [chapter 4](04-theory-the-math-behind-ml.md) §4.5) — the loop above already handles this with **early stopping**: it keeps the weights from the best-validation epoch and restores them at the end.
+Three things to notice in the output: the **train loss is averaged over all batches** in the epoch (a single batch's loss is noisy), the **validation loss** is your generalization signal, and the **grad norm** is a cheap health check — a sudden spike usually precedes `nan`/`inf` (see the pitfalls table in [chapter 11](11-pitfalls-and-exercises.md)). If validation loss starts rising while train loss keeps falling, you're overfitting (see [chapter 4](04-theory-the-math-behind-ml.md) §4.5) — the loop above already handles this with **early stopping**: it keeps the weights from the best-validation epoch and restores them at the end.
 
 ## 7.2 Why `mx.eval`?
 
@@ -78,7 +79,7 @@ MLX is lazy: nothing computes until you read a value (`.item()`, `print`) or cal
 - **Mixed precision**: use `bfloat16`/`float16` arrays for large models to halve memory and increase throughput.
 - **Quantization**: `mlx.nn.quantize(model, bits=4)` shrinks a trained model ~8× for cheap local inference. See [chapter 10](10-mlx-internals.md) for saving the trained weights.
 
-**Key points:** forward → loss → grads → update, batched per epoch with `mx.eval`; log val loss and grad norm; checkpoint best-val weights.
+**Key points:** forward → loss → grads → update, batched per epoch with `mx.eval`; log validation loss and grad norm; checkpoint best-validation weights.
 
 ---
 

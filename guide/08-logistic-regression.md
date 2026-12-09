@@ -1,6 +1,7 @@
 # 8. Logistic Regression for Classification
 
-> **In this chapter:** A complete classification example: logistic regression on two Gaussian blobs, measured by accuracy.
+> **In this chapter:** Complete classification examples — logistic regression on two Gaussian blobs with a confusion matrix, plus the multi-class softmax/cross-entropy version.
+
 ```python
 import mlx.core as mx
 import mlx.nn as nn

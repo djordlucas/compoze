@@ -1,6 +1,7 @@
 # 3. Core Concepts
 
 > **In this chapter:** The three MLX primitives every example in this guide is built on: arrays, lazy evaluation, and devices.
+
 ## 3.1 Arrays
 
 Everything in MLX starts with `mx.array`:
@@ -17,7 +18,7 @@ print(a @ b)     # matrix-vector product: array([50., 110.])
 
 Common dtypes: `float32` (default), `float16`, `bfloat16`, `int32`, `bool`.
 
-### 3.1.1 Everyday array operations
+## 3.2 Everyday array operations
 
 The ops you'll use constantly — all NumPy-like:
 
@@ -36,7 +37,7 @@ print(mx.mean(a, axis=0))  # per-column mean: array([2., 3.], dtype=float32)
 
 **Broadcasting** is the rule that makes shapes work: when two shapes differ, MLX aligns them from the right and stretches size-1 dimensions, like NumPy. `a + b` works because `(2,)` broadcasts against the last axis of `(2, 2)`. If shapes can't broadcast, MLX raises an error — a very common source of bugs, so check `.shape` when something looks wrong.
 
-## 3.2 Lazy Evaluation
+## 3.3 Lazy Evaluation
 
 MLX doesn't compute immediately — it builds a graph and evaluates on demand:
 
@@ -57,7 +58,7 @@ x ──► (*2) ──► y ──► (+1) ──► z ──► print/eval
 
 This lets MLX fuse and optimize operations before running them — e.g. `x * 2 + 1` can run as a single fused kernel instead of two passes over memory.
 
-## 3.3 Devices
+## 3.4 Devices
 
 ```python
 mx.default_device()            # usually mx.gpu on Apple Silicon

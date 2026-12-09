@@ -10,7 +10,7 @@ We focus on **small models** and **theory first** — you'll understand every pi
 
 The guide is split into chapters, one file each:
 
-1. [What is MLX?](guide/01-what-is-mlx.md) — the framework's four key ideas
+1. [What is MLX?](guide/01-what-is-mlx.md) — the framework's five key ideas
 2. [Prerequisites and Setup](guide/02-prerequisites-and-setup.md) — install on macOS or Linux, verify the device
 3. [Core Concepts](guide/03-core-concepts.md) — arrays, lazy evaluation, devices
 4. [Theory: The Math Behind ML](guide/04-theory-the-math-behind-ml.md) — models, losses, gradient descent, backprop

@@ -1,6 +1,7 @@
 # 2. Prerequisites and Setup
 
 > **In this chapter:** What you need before starting, and how to install and verify MLX in a virtual environment.
+
 **You need:** Python 3.9+ and basic Python + NumPy familiarity. The best experience is a Mac with Apple Silicon (M1–M5) running macOS 14+, but MLX also runs elsewhere — see the install options below. Check your Python version first:
 
 ```bash
@@ -33,7 +34,7 @@ If `default_device()` doesn't print `gpu`, you're on the CPU backend (e.g. `mlx[
 
 All examples in this guide are complete, runnable Python scripts — save them as `.py` files and run with `python file.py`.
 
-**Key points:** Mac + Apple Silicon, Python 3.9+, `pip install mlx` in a venv; verify with `mx.default_device()`.
+**Key points:** Python 3.9+; `pip install mlx` on macOS (Metal GPU), `mlx[cuda]`/`mlx[cpu]` on Linux; verify with `mx.default_device()`.
 
 ---
 

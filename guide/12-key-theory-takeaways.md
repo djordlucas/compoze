@@ -1,6 +1,7 @@
 # 12. Key Theory Takeaways
 
 > **In this chapter:** The six ideas to carry with you from this guide.
+
 | # | Takeaway | Where it's taught |
 |---|---|---|
 | 1 | **Models are functions with learnable parameters.** Training = minimizing a loss over data: `θ* = argmin L(θ)`. | [Ch. 4](04-theory-the-math-behind-ml.md) §4.1 |
