@@ -1,5 +1,6 @@
 # 1. What is MLX?
 
+> **In this chapter:** What MLX is, the four ideas behind it, and why it's a good framework for learning machine learning.
 MLX is a NumPy-like array framework developed by Apple Research, optimized for Apple Silicon (M1/M2/M3/M4). Its key ideas:
 
 - **Lazy evaluation**: operations build a computation graph and only compute when you ask for a result.

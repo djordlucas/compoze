@@ -1,5 +1,6 @@
 # 6. Using `mlx.nn` Modules
 
+> **In this chapter:** How `nn.Module` containers work, and how to build a small MLP that fits nonlinear data.
 `mlx.nn` provides ready-made layers, like PyTorch's `nn`:
 
 ```python

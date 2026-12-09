@@ -1,5 +1,6 @@
 # 11. Common Pitfalls and Exercises
 
+> **In this chapter:** The failure modes you'll actually hit, gradient clipping, and hands-on exercises with expected outcomes.
 ## 11.1 Pitfalls
 
 | Symptom | Likely cause | Fix |

@@ -1,5 +1,6 @@
 # 9. Losses, Metrics, and Optimizers
 
+> **In this chapter:** The loss functions, metrics, and optimizers you'll reach for, and when to use each.
 ## 9.1 Losses (what we minimize)
 
 | Loss | Formula (per example) | Use for |

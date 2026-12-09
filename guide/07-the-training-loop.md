@@ -1,5 +1,6 @@
 # 7. The Training Loop
 
+> **In this chapter:** The reusable training-loop skeleton every model in this guide shares, plus `mx.eval` and speed tips.
 Every training run is the same skeleton: **forward → loss → gradients → update**. Here it is as a reusable function with mini-batching and a validation pass:
 
 ```python

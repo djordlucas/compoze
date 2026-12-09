@@ -1,5 +1,6 @@
 # 10. MLX Internals: Parameter Trees, Saving, Reproducibility
 
+> **In this chapter:** How parameters are stored as a tree, how to save and load weights, and how to make runs reproducible.
 ## 10.1 Parameters are a tree
 
 `model.parameters()` returns a **nested dict** of arrays (a "pytree"). Utilities in `mlx.utils` manipulate it:

@@ -1,5 +1,6 @@
 # 2. Prerequisites and Setup
 
+> **In this chapter:** What you need before starting, and how to install and verify MLX in a virtual environment.
 **You need:** a Mac with Apple Silicon, Python 3.9+, and basic Python + NumPy familiarity.
 
 ```bash

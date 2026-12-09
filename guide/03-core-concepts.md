@@ -1,5 +1,6 @@
 # 3. Core Concepts
 
+> **In this chapter:** The three MLX primitives every example in this guide is built on: arrays, lazy evaluation, and devices.
 ## 3.1 Arrays
 
 Everything in MLX starts with `mx.array`:

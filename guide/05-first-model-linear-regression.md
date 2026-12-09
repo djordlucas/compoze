@@ -1,5 +1,6 @@
 # 5. Your First Model in MLX: Linear Regression
 
+> **In this chapter:** A complete, runnable linear regression trained with `mx.value_and_grad`, from data to validation score.
 ```python
 import mlx.core as mx
 
