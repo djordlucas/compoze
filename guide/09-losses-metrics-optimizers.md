@@ -8,7 +8,7 @@
 | Binary cross-entropy | `-[y log ŷ + (1-y) log(1-ŷ)]` | Binary classification |
 | Cross-entropy | `-log ŷ_{y}` (true class) | Multi-class classification |
 
-In MLX: `nn.losses.mse_loss`, `nn.losses.binary_cross_entropy`, `nn.losses.cross_entropy` (takes logits). You can also write any loss yourself — it's just a function of predictions and targets that returns a scalar.
+In MLX: `nn.losses.mse_loss`, `nn.losses.binary_cross_entropy` (takes logits by default), `nn.losses.cross_entropy` (takes logits; pass `reduction="mean"` to get a scalar). You can also write any loss yourself — it's just a function of predictions and targets that returns a scalar.
 
 ## 9.2 Metrics (what we actually care about)
 
@@ -23,7 +23,7 @@ All optimizers in `mlx.optimizers` implement `update(model, grads)`. The two you
 
 **Learning rate schedules:** decaying η over time (e.g. cosine decay) usually improves final loss. MLX has `optim.cosine_decay` and friends you can pass as the `learning_rate`.
 
-**Weight decay** (L2 regularization): add `λ·||θ||²` to the loss, or use `optim.Adam(weight_decay=1e-4)`. Shrinks weights toward zero, fighting overfitting.
+**Weight decay** (L2 regularization): add `λ·||θ||²` to the loss, or use `optim.AdamW(weight_decay=1e-4)` (the decoupled variant — plain `optim.Adam` has no `weight_decay` argument). Shrinks weights toward zero, fighting overfitting.
 
 ---
 
